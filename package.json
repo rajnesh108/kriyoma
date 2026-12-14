@@ -1,0 +1,14 @@
+{
+  "name": "kriyoma",
+  "private": true,
+  "description": "KRIYOMA — systems that perceive, understand, reason, and act.",
+  "workspaces": [
+    "backend-server"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --prefix backend-server",
+    "typecheck": "npm run typecheck --prefix backend-server",
+    "test": "npm test --prefix backend-server",
+    "seed": "npm run seed --prefix backend-server"
+  }
+}
