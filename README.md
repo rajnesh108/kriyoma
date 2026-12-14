@@ -2,7 +2,7 @@
 
 Systems that perceive, understand, reason, and act.
 
-Each version is tested and tagged before the next one starts. V1 is the version in this tree. How versions move is in [docs/github-flow.md](docs/github-flow.md). How to run V1 is in [docs/v1.md](docs/v1.md).
+Each version is tested and tagged before the next one starts. V1 is the version in this tree. How versions move is in [docs/github-flow.md](docs/github-flow.md). How to run V1 is in [docs/v1.md](docs/v1.md). API curls are in [docs/v1-api.md](docs/v1-api.md). Database connection details are in [docs/configuration.md](docs/configuration.md).
 
 | Version | What you build | What you demonstrate |
 | --- | --- | --- |
