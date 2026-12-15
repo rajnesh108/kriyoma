@@ -1,0 +1,184 @@
+:root {
+  color: #1c2430;
+  background: #f4f1ea;
+  font-family: "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-end;
+  padding: 20px 28px;
+  background: #1c2430;
+  color: #f4f1ea;
+}
+
+.topbar p,
+.panel p,
+.meta {
+  margin: 4px 0 0;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.topbar h1,
+.panel h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.health {
+  text-align: right;
+  font-size: 14px;
+}
+
+.health strong {
+  font-weight: 600;
+}
+
+.ok {
+  color: #9ddeb5;
+}
+
+.warn {
+  color: #f0c36a;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+.panel {
+  background: #fffdf8;
+  border: 1px solid #ddd4c4;
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.sites button,
+.incident {
+  border: 1px solid #ddd4c4;
+  background: #fff;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sites button[aria-pressed="true"],
+.incident[aria-pressed="true"] {
+  border-color: #1c2430;
+  background: #1c2430;
+  color: #f4f1ea;
+}
+
+.zone + .zone {
+  margin-top: 16px;
+}
+
+.zone h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.device,
+.event,
+.incident {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.device,
+.event {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee6d8;
+}
+
+.kind,
+.time {
+  color: #667084;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.live {
+  color: #0f7a45;
+}
+
+.quiet {
+  color: #8a5a00;
+}
+
+.idle {
+  color: #667084;
+}
+
+.incident-list {
+  display: grid;
+  gap: 8px;
+}
+
+.evidence {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #eee6d8;
+}
+
+.evidence h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.error {
+  margin: 16px;
+  padding: 12px 14px;
+  background: #fff4e5;
+  border: 1px solid #f0c36a;
+  border-radius: 8px;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .health {
+    text-align: left;
+  }
+}

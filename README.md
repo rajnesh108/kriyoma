@@ -2,7 +2,7 @@
 
 Systems that perceive, understand, reason, and act.
 
-Each version is tested and tagged before the next one starts. V2 is the version in this tree. How versions move is in [docs/github-flow.md](docs/github-flow.md). How to run V1 is in [docs/v1.md](docs/v1.md). V2 incidents are in [docs/v2.md](docs/v2.md). API curls are in [docs/v1-api.md](docs/v1-api.md) and [docs/v2-api.md](docs/v2-api.md). Database connection details are in [docs/configuration.md](docs/configuration.md).
+Each version is tested and tagged before the next one starts. V3 is the version in this tree. How versions move is in [docs/github-flow.md](docs/github-flow.md). How to run V1 is in [docs/v1.md](docs/v1.md). V2 incidents are in [docs/v2.md](docs/v2.md). The dashboard is in [docs/v3.md](docs/v3.md). API curls are in [docs/v1-api.md](docs/v1-api.md) and [docs/v2-api.md](docs/v2-api.md). Database connection details are in [docs/configuration.md](docs/configuration.md).
 
 | Version | What you build | What you demonstrate |
 | --- | --- | --- |
@@ -24,7 +24,8 @@ docker compose up -d
 npm install
 npm test
 npm run dev:api
+npm run dev:web
 npm run seed
 ```
 
-The API listens on http://localhost:4100. PostgreSQL listens on port 5433.
+The dashboard listens on http://localhost:3000. The API listens on http://localhost:4100. PostgreSQL listens on port 5433.
