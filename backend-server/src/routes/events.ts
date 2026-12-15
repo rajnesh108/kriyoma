@@ -2,6 +2,7 @@ import { Router } from "express";
 import { getDevice } from "../db/devices";
 import { insertEvent, listEvents } from "../db/events";
 import { HttpError, asyncHandler, queryString } from "../lib/http";
+import { publishEvent } from "../services/stream";
 import { eventInput, eventQuery } from "../validation";
 
 export const eventsRouter = Router();
@@ -31,6 +32,11 @@ eventsRouter.post(
       payload: input.payload,
       occurredAt: input.occurredAt ?? new Date().toISOString(),
     });
+    try {
+      await publishEvent(event.id);
+    } catch {
+      throw new HttpError(503, "Event was stored but Redis is unavailable. Start Redis with docker compose up -d.");
+    }
     res.status(201).json(event);
   })
 );

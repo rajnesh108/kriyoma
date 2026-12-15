@@ -24,6 +24,40 @@ export interface Device {
   createdAt: string;
 }
 
+export const ruleOperators = ["gt", "gte", "lt", "lte", "eq"] as const;
+
+export type RuleOperator = (typeof ruleOperators)[number];
+
+export type RuleThreshold = number | boolean | string;
+
+export interface Rule {
+  id: string;
+  name: string;
+  eventType: string;
+  field: string;
+  operator: RuleOperator;
+  threshold: RuleThreshold;
+  enabled: boolean;
+  createdAt: string;
+}
+
+export interface Incident {
+  id: string;
+  status: "open" | "closed";
+  openedAt: string;
+  closedAt: string | null;
+  eventCount: number;
+  zone: {
+    id: string;
+    name: string;
+  };
+  site: {
+    id: string;
+    name: string;
+  };
+  events: EventItem[];
+}
+
 export interface EventItem {
   id: string;
   eventType: string;

@@ -5,6 +5,8 @@ import { HttpError } from "./lib/http";
 import { devicesRouter, zoneDevicesRouter } from "./routes/devices";
 import { eventsRouter } from "./routes/events";
 import { healthRouter } from "./routes/health";
+import { incidentsRouter } from "./routes/incidents";
+import { rulesRouter } from "./routes/rules";
 import { sitesRouter } from "./routes/sites";
 import { zonesRouter } from "./routes/zones";
 
@@ -23,6 +25,8 @@ export function buildApp() {
   app.use("/api/zones/:zoneId/devices", zoneDevicesRouter);
   app.use("/api/devices", devicesRouter);
   app.use("/api/events", eventsRouter);
+  app.use("/api/rules", rulesRouter);
+  app.use("/api/incidents", incidentsRouter);
   app.use(errorHandler);
   return app;
 }

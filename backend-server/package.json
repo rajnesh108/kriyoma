@@ -2,12 +2,12 @@
   "name": "kriyoma-api",
   "private": true,
   "version": "1.0.0",
-  "description": "KRIYOMA Core API: sites, zones, devices, and events.",
+  "description": "KRIYOMA Core API: sites, zones, devices, events, and incidents.",
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/validation.test.ts tests/events.test.ts",
+    "test": "tsx --test --test-concurrency=1 tests/validation.test.ts tests/rules.test.ts tests/events.test.ts tests/incidents.test.ts tests/stream.test.ts",
     "seed": "tsx scripts/seed-events.ts"
   },
   "engines": {

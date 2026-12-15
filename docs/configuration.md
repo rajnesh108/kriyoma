@@ -51,6 +51,12 @@ V1 only checks that Redis answers. Event streams start in V2.
 REDIS_URL=redis://localhost:6379
 ```
 
+V2 publishes each new event id to the Redis stream `kriyoma:events`. The API consumes the group `kriyoma-correlator`. Matching events in the same zone join one open incident when they fall within `CORRELATION_WINDOW_SECONDS`. The default is 30. The same number of seconds after an id is processed, that id is deleted from Redis. PostgreSQL keeps the event and the incident.
+
+```text
+CORRELATION_WINDOW_SECONDS=30
+```
+
 ## API
 
 | Field | Value |

@@ -19,4 +19,5 @@ export const config = {
   databaseUrl:
     process.env.DATABASE_URL?.trim() || "postgresql://kriyoma:kriyoma@localhost:5433/kriyoma",
   redisUrl: process.env.REDIS_URL?.trim() || "redis://localhost:6379",
+  correlationWindowSeconds: intEnv("CORRELATION_WINDOW_SECONDS", 30, 1, 3600),
 };
