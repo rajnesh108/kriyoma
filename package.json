@@ -1,7 +1,7 @@
 {
   "name": "kriyoma",
   "private": true,
-  "description": "KRIYOMA — systems that perceive, understand, reason, and act.",
+  "description": "KRIYOMA — intelligent systems that perceive, understand, reason and interact with the physical and digital worlds.",
   "workspaces": [
     "backend-server",
     "frontend-server"

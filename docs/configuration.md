@@ -57,15 +57,16 @@ V2 publishes each new event id to the Redis stream `kriyoma:events`. The API con
 CORRELATION_WINDOW_SECONDS=30
 ```
 
-## Sensor service
+## Intelligence service
 
-The V4 sensor service listens on port **8100**. It posts anomalies to the Core API.
+The sensor and vision routes listen on port **8100**. Sensor batches post anomalies to the Core API. Camera frames post person detections to the Core API.
 
 | Field | Value |
 | --- | --- |
 | Base URL | `http://localhost:8100` |
 | Health | `GET /health` |
 | Readings | `POST /sensor/readings` |
+| Frames | `POST /vision/frames` |
 | Core API | `http://127.0.0.1:4100` |
 
 ```text

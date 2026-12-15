@@ -51,7 +51,8 @@ INSERT INTO rules (id, name, event_type, field, operator, threshold)
 VALUES
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', 'High temperature', 'sensor.reading', 'temperatureC', 'gt', '30'::jsonb),
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2', 'Motion detected', 'sensor.motion', 'motion', 'eq', 'true'::jsonb),
-  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3', 'Sensor anomaly', 'sensor.anomaly', 'anomaly', 'eq', 'true'::jsonb)
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3', 'Sensor anomaly', 'sensor.anomaly', 'anomaly', 'eq', 'true'::jsonb),
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa4', 'Person detected', 'camera.detection', 'label', 'eq', '"person"'::jsonb)
 ON CONFLICT (id) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS incidents (
