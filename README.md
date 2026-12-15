@@ -2,7 +2,7 @@
 
 Systems that perceive, understand, reason, and act.
 
-Each version is tested and tagged before the next one starts. V3 is the version in this tree. How versions move is in [docs/github-flow.md](docs/github-flow.md). How to run V1 is in [docs/v1.md](docs/v1.md). V2 incidents are in [docs/v2.md](docs/v2.md). The dashboard is in [docs/v3.md](docs/v3.md). API curls are in [docs/v1-api.md](docs/v1-api.md) and [docs/v2-api.md](docs/v2-api.md). Database connection details are in [docs/configuration.md](docs/configuration.md).
+Each version is tested and tagged before the next one starts. V4 is the version in this tree. How versions move is in [docs/github-flow.md](docs/github-flow.md). How to run V1 is in [docs/v1.md](docs/v1.md). V2 incidents are in [docs/v2.md](docs/v2.md). The dashboard is in [docs/v3.md](docs/v3.md). Sensor anomalies are in [docs/v4.md](docs/v4.md). Which API each device calls is in [docs/devices.md](docs/devices.md). API curls are in [docs/v1-api.md](docs/v1-api.md), [docs/v2-api.md](docs/v2-api.md), and [docs/v4-api.md](docs/v4-api.md). Database connection details are in [docs/configuration.md](docs/configuration.md).
 
 | Version | What you build | What you demonstrate |
 | --- | --- | --- |
