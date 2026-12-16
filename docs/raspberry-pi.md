@@ -11,3 +11,5 @@ You can use it to build:
 - Edge AI and computer vision applications.
 - GPS/GNSS and satellite data receivers.
 - Small servers, gateways and network devices.
+
+Which protocol fits each sensor is in [sensor-protocols.md](sensor-protocols.md).

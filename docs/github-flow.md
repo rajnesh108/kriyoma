@@ -9,6 +9,9 @@ KRIYOMA is built one version at a time. Each version is tested on Windows, merge
 | **V3** | Dashboard | Next.js view of devices, events, and incidents |
 | **V4** | Sensor | Temperature, humidity, and motion anomalies |
 | **V5** | Vision | Object and activity detection |
+| **V5.1** | YOLO vision | Optional YOLOv8n person scan. HOG stays the default. |
+| **V5.2** | Sensor and streaming | Sensor protocols, and `POST /vision/rtsp` to score a live camera stream. |
+| **Web** | Public portal and admin | Brand site and signed-in admin dashboard. Separate from V5. |
 | **V6** | Acoustic | Unusual-sound detection |
 | **V7** | Correlation | One incident from camera, sensor, and microphone evidence |
 | **V8** | Agents and alerts | Local model writes an actionable alert |
@@ -29,6 +32,9 @@ version/v2-event-bus
 version/v3-dashboard
 version/v4-sensor
 version/v5-vision
+version/v5.1-yolo
+version/v5.2-sensor-streaming
+version/web-portal
 version/v6-acoustic
 version/v7-correlation
 version/v8-agents
@@ -46,6 +52,9 @@ feature/2-event-bus
 feature/3-dashboard
 feature/4-sensor
 feature/5-vision
+feature/5.1-yolo
+feature/5.2-sensor-streaming
+feature/web-portal
 feature/6-acoustic
 feature/7-correlation
 feature/8-agents
@@ -63,6 +72,9 @@ v2.0.0  V2 — Event bus and rules
 v3.0.0  V3 — Dashboard
 v4.0.0  V4 — Sensor
 v5.0.0  V5 — Vision
+v5.1.0  V5.1 — YOLO vision
+v5.2.0  V5.2 — Sensor and streaming
+web-1.0.0 Web — Public portal and admin
 v6.0.0  V6 — Acoustic
 v7.0.0  V7 — Correlation
 v8.0.0  V8 — Agents and alerts

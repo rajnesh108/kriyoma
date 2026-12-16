@@ -2,7 +2,7 @@
   "name": "kriyoma-web",
   "private": true,
   "version": "1.0.0",
-  "description": "KRIYOMA dashboard for sites, devices, events, and incidents.",
+  "description": "KRIYOMA web portal and environment dashboard.",
   "scripts": {
     "dev": "next dev --port 3000",
     "start": "next start --port 3000",

@@ -1,9 +1,5 @@
-import { Dashboard } from "../components/Dashboard";
-import { loadEnvironment } from "../lib/api";
+import { Portal } from "../components/Portal";
 
-export const dynamic = "force-dynamic";
-
-export default async function Page() {
-  const environment = await loadEnvironment();
-  return <Dashboard initial={environment} />;
+export default function Page() {
+  return <Portal />;
 }

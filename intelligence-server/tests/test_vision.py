@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import pytest
 
-from app.vision import activity_for, detect_people, detections_from_boxes
+from app.vision import activity_for, detect_people, detect_people_yolo, detections_from_boxes, require_rtsp_url
 
 
 def test_tall_box_is_a_standing_person():
@@ -60,7 +60,18 @@ def test_blank_frame_has_no_people():
     image = np.full((240, 320, 3), 255, dtype=np.uint8)
     ok, encoded = cv2.imencode(".jpg", image)
     assert ok
-    assert detect_people(encoded.tobytes()) == []
+    frame = encoded.tobytes()
+    assert detect_people(frame) == []
+    assert detect_people_yolo(frame) == []
+
+
+def test_rtsp_url_must_be_a_stream():
+    assert require_rtsp_url("rtsp://192.168.1.50/stream") == "rtsp://192.168.1.50/stream"
+    assert require_rtsp_url("rtsps://camera.local/live") == "rtsps://camera.local/live"
+    with pytest.raises(ValueError, match="rtsp://"):
+        require_rtsp_url("http://192.168.1.50/stream")
+    with pytest.raises(ValueError, match="rtsp://"):
+        require_rtsp_url("C:/videos/lobby.mp4")
 
 
 def test_unreadable_frame_raises():

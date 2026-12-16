@@ -174,7 +174,9 @@ This is just the beginning.
 
 ## This repository
 
-Each version is tested and tagged before the next one starts. V5 is the version in this tree. How versions move is in [docs/github-flow.md](docs/github-flow.md). How to run V1 is in [docs/v1.md](docs/v1.md). V2 incidents are in [docs/v2.md](docs/v2.md). The dashboard is in [docs/v3.md](docs/v3.md). Sensor anomalies are in [docs/v4.md](docs/v4.md). Vision is in [docs/v5.md](docs/v5.md). Which API each device calls is in [docs/devices.md](docs/devices.md). The Raspberry Pi is described in [docs/raspberry-pi.md](docs/raspberry-pi.md). API curls are in [docs/v1-api.md](docs/v1-api.md), [docs/v2-api.md](docs/v2-api.md), [docs/v4-api.md](docs/v4-api.md), and [docs/v5-api.md](docs/v5-api.md). Database connection details are in [docs/configuration.md](docs/configuration.md).
+The brand version of this story is in [docs/brand.md](docs/brand.md).
+
+Each version is tested and tagged before the next one starts. V5 is vision. The public portal and admin panel are a separate web version, in [docs/web.md](docs/web.md), and they are not part of V5. How versions move is in [docs/github-flow.md](docs/github-flow.md). How to run V1 is in [docs/v1.md](docs/v1.md). V2 incidents are in [docs/v2.md](docs/v2.md). The dashboard is in [docs/v3.md](docs/v3.md). Sensor anomalies are in [docs/v4.md](docs/v4.md). Vision is in [docs/v5.md](docs/v5.md). YOLO person detection is in [docs/v5.1.md](docs/v5.1.md). Sensor and streaming are in [docs/v5.2.md](docs/v5.2.md). The local RTSP proof of concept is in [docs/rtsp-poc.md](docs/rtsp-poc.md). The application flow, the API groups, and when an incident is reported are in [docs/flow.md](docs/flow.md). Which API each device calls is in [docs/devices.md](docs/devices.md). The Raspberry Pi is described in [docs/raspberry-pi.md](docs/raspberry-pi.md). Sensor protocols are in [docs/sensor-protocols.md](docs/sensor-protocols.md). API curls are in [docs/v1-api.md](docs/v1-api.md), [docs/v2-api.md](docs/v2-api.md), [docs/v4-api.md](docs/v4-api.md), and [docs/v5-api.md](docs/v5-api.md). Database connection details are in [docs/configuration.md](docs/configuration.md).
 
 | Version | What you build | What you demonstrate |
 | --- | --- | --- |
@@ -183,6 +185,9 @@ Each version is tested and tagged before the next one starts. V5 is the version 
 | **V3** | Dashboard | Next.js view of devices, events, and incidents |
 | **V4** | Sensor | Temperature, humidity, and motion anomalies |
 | **V5** | Vision | Object and activity detection |
+| **V5.1** | YOLO vision | Optional YOLOv8n person scan. HOG stays the default. |
+| **V5.2** | Sensor and streaming | Sensor protocols, and `POST /vision/rtsp` to score a live camera stream. |
+| **Web** | Public portal and admin | Brand site and signed-in admin dashboard. Separate from V5. |
 | **V6** | Acoustic | Unusual-sound detection |
 | **V7** | Correlation | One incident from camera, sensor, and microphone evidence |
 | **V8** | Agents and alerts | Local model writes an actionable alert |
@@ -200,4 +205,4 @@ npm run dev:web
 npm run seed
 ```
 
-The dashboard listens on http://localhost:3000. The API listens on http://localhost:4100. PostgreSQL listens on port 5433.
+The public portal listens on http://localhost:3000. The admin panel is http://localhost:3000/admin. The API listens on http://localhost:4100. PostgreSQL listens on port 5433.

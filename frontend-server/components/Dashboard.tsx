@@ -31,12 +31,15 @@ export function Dashboard({ initial }: { initial: Environment }) {
     <div className="shell">
       <header className="topbar">
         <div>
-          <p className="eyebrow">KRIYOMA</p>
-          <h1>Environment</h1>
+          <p className="eyebrow"><a href="/">KRIYOMA</a></p>
+          <h1>Admin</h1>
           <p>Devices, events, and incidents. The page refreshes every 3 seconds.</p>
         </div>
         <div className="health">
           <HealthLine environment={environment} />
+          <form action="/admin/logout" method="post">
+            <button className="logout" type="submit">Log out</button>
+          </form>
         </div>
       </header>
 

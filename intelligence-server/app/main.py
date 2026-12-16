@@ -1,4 +1,5 @@
 import os
+import time
 from datetime import datetime, timezone
 
 import httpx
@@ -6,7 +7,13 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 from app.sensor import Anomaly, Reading, find_anomalies
-from app.vision import Detection, detect_people
+from app.vision import (
+    Detection,
+    detect_people,
+    detect_people_yolo,
+    encode_frame,
+    grab_rtsp_frame,
+)
 
 app = FastAPI(title="KRIYOMA intelligence")
 core_api_url = os.environ.get("CORE_API_URL", "http://127.0.0.1:4100").rstrip("/")
@@ -22,6 +29,15 @@ class ReadingInput(BaseModel):
 class ReadingBatch(BaseModel):
     deviceId: str = Field(min_length=1)
     readings: list[ReadingInput] = Field(min_length=1, max_length=500)
+
+
+class RtspCapture(BaseModel):
+    deviceId: str = Field(min_length=1)
+    url: str = Field(min_length=8)
+    detector: str = "hog"
+    recordedAt: datetime | None = None
+    samples: int = Field(default=1, ge=1, le=5)
+    intervalSeconds: int = Field(default=2, ge=1, le=30)
 
 
 @app.get("/health")
@@ -47,21 +63,72 @@ async def vision_frames(
     deviceId: str = Form(min_length=1),
     frame: UploadFile = File(),
     recordedAt: str | None = Form(default=None),
+    detector: str = Form(default="hog"),
+) -> dict[str, object]:
+    return await _vision_response(deviceId, frame, recordedAt, detector)
+
+
+@app.post("/vision/frames/yolo")
+async def vision_frames_yolo(
+    deviceId: str = Form(min_length=1),
+    frame: UploadFile = File(),
+    recordedAt: str | None = Form(default=None),
+) -> dict[str, object]:
+    return await _vision_response(deviceId, frame, recordedAt, "yolo")
+
+
+async def _vision_response(
+    device_id: str,
+    frame: UploadFile,
+    recorded_at_raw: str | None,
+    detector: str,
 ) -> dict[str, object]:
     contents = await frame.read()
     if len(contents) > 8_000_000:
         raise HTTPException(status_code=400, detail="Frame must be 8 MB or smaller")
-    recorded_at = _recorded_at(recordedAt)
+    recorded_at = _recorded_at(recorded_at_raw)
+    scan = _person_scan(detector)
     try:
-        detections = detect_people(contents, recorded_at)
+        detections = scan(contents, recorded_at)
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
     if not detections:
         return {"detections": [], "events": []}
     return {
         "detections": [_public_detection(item) for item in detections],
-        "events": _publish(deviceId, detections),
+        "events": _publish(device_id, detections),
     }
+
+
+@app.post("/vision/rtsp")
+def vision_rtsp(body: RtspCapture) -> dict[str, object]:
+    scan = _person_scan(body.detector)
+    recorded_at = _timestamp(body.recordedAt)
+    detections: list[Detection] = []
+    try:
+        for index in range(body.samples):
+            if index > 0:
+                time.sleep(body.intervalSeconds)
+            frame = encode_frame(grab_rtsp_frame(body.url))
+            detections.extend(scan(frame, recorded_at))
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
+    if not detections:
+        return {"detections": [], "events": [], "framesRead": body.samples}
+    return {
+        "detections": [_public_detection(item) for item in detections],
+        "events": _publish(body.deviceId, detections),
+        "framesRead": body.samples,
+    }
+
+
+def _person_scan(detector: str):
+    name = detector.strip().lower()
+    if name == "" or name == "hog":
+        return detect_people
+    if name == "yolo":
+        return detect_people_yolo
+    raise HTTPException(status_code=400, detail="detector must be hog or yolo")
 
 
 def _to_reading(item: ReadingInput) -> Reading:

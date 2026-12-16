@@ -1,6 +1,65 @@
 # KRIYOMA configuration
 
-Local connection values match `.env.example` and `docker-compose.yml`. Copy `.env.example` to `.env` before starting the API.
+Local connection values match `.env.example` and `docker-compose.yml`. Copy `.env.example` to `.env` before starting the API. The application flow is in [flow.md](flow.md).
+
+## How to run the servers
+
+Start Postgres and Redis first, from the repository root:
+
+```powershell
+docker compose up -d
+npm install
+```
+
+Then open one terminal for each server. Leave each one running.
+
+### Core server
+
+The Core API is `backend-server`. From the repository root:
+
+```powershell
+npm run dev:api
+```
+
+It listens on http://localhost:4100. Health is ready when `GET /api/health` returns `{"status":"ok","database":"ok","redis":"ok"}`.
+
+### Frontend server
+
+The public site and the admin panel are `frontend-server`. From the repository root, in a second terminal:
+
+```powershell
+npm run dev:web
+```
+
+The site listens on http://localhost:3000. Sign in at http://localhost:3000/admin.
+
+### Intelligence server
+
+Sensor readings and camera frames are `intelligence-server`. Start the Core server first, because this service posts events to it. Run this in a third terminal from the repository root. `requirements.txt` is inside `intelligence-server`, so the first command has to change into that folder. The virtual environment belongs there too, not in the repository root.
+
+Command Prompt:
+
+```bat
+cd intelligence-server
+py -3 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+set CORE_API_URL=http://127.0.0.1:4100
+.\.venv\Scripts\python -m uvicorn app.main:app --port 8100
+```
+
+PowerShell:
+
+```powershell
+cd intelligence-server
+py -3 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+$env:CORE_API_URL = "http://127.0.0.1:4100"
+.\.venv\Scripts\python -m uvicorn app.main:app --port 8100
+```
+
+Create the virtual environment and install the requirements only the first time. Later runs need `cd intelligence-server`, then the `CORE_API_URL` line, then uvicorn. The service listens on http://localhost:8100. Health is `GET /health`. `CORE_API_URL` already defaults to `http://127.0.0.1:4100` when the variable is unset.
+
+`POST /vision/frames` uses the HOG person detector. Add form field `detector=yolo`, or call `POST /vision/frames/yolo`, to use the YOLO model in `intelligence-server/models/yolov8n.onnx`. `POST /vision/rtsp` reads frames from a camera URL that starts with `rtsp://` and scores them the same way.
 
 ## PostgreSQL from Windows
 
@@ -72,6 +131,22 @@ The sensor and vision routes listen on port **8100**. Sensor batches post anomal
 ```text
 CORE_API_URL=http://127.0.0.1:4100
 ```
+
+## Admin panel
+
+The public portal is http://localhost:3000. Sign in at http://localhost:3000/admin. A matching login and password opens the admin dashboard at http://localhost:3000/admin/dashboard.
+
+| Field | Value |
+| --- | --- |
+| Login | `admin` |
+| Password | `kriyoma` |
+
+```text
+ADMIN_LOGIN=admin
+ADMIN_PASSWORD=kriyoma
+```
+
+Set those in `frontend-server/.env` when you want a different login. The defaults above are used when the variables are unset.
 
 ## API
 
